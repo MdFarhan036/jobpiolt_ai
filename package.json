@@ -1,0 +1,5 @@
+{
+  "name":"jobpilot-ai","version":"1.0.0","private":true,
+  "workspaces":["apps/api","apps/web"],
+  "scripts":{"dev:api":"npm run dev --workspace @jobpilot/api","dev:web":"npm run dev --workspace @jobpilot/web","start:api":"npm run start --workspace @jobpilot/api","build":"npm run build --workspace @jobpilot/web"}
+}

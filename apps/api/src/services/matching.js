@@ -21,6 +21,7 @@ function normalizeText(value) {
 function inferRequiredSkills(description, allJobSkills) {
   const text = clean(description);
   return allJobSkills.filter(skill => {
+    const escaped = skill.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const index = text.indexOf(skill.toLowerCase());
     if (index < 0) return false;
     const context = text.slice(Math.max(0, index - 100), Math.min(text.length, index + skill.length + 100));
@@ -149,10 +150,10 @@ export function scoreJob(job, profile = {}, resumeText = '') {
   };
 
   const explanation = [
-    'Estimated ' + matchScore + '% compatibility.',
-    'Skills: ' + skillScore + '%; role: ' + roleScore + '%; experience: ' + experienceScore + '%; location: ' + locationScore + '%; work mode: ' + workModeScore + '%; salary: ' + salaryScore + '%.',
-    requiredYears == null ? 'The listing did not state a clear minimum experience requirement.' : 'The listing appears to require approximately ' + requiredYears + '+ years of experience.',
-    requiredSkills.length ? requiredSkills.length + ' required skill(s) were detected.' : 'No explicitly required skills were confidently identified.',
+    `Estimated ${matchScore}% compatibility.`,
+    `Skills: ${skillScore}%; role: ${roleScore}%; experience: ${experienceScore}%; location: ${locationScore}%; work mode: ${workModeScore}%; salary: ${salaryScore}%.`,
+    requiredYears == null ? 'The listing did not state a clear minimum experience requirement.' : `The listing appears to require approximately ${requiredYears}+ years of experience.`,
+    requiredSkills.length ? `${requiredSkills.length} required skill(s) were detected.` : 'No explicitly required skills were confidently identified.',
     'This is a local rule-based screening estimate, not an AI hiring prediction or guarantee of eligibility.',
   ].join(' ');
 

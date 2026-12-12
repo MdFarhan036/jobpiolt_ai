@@ -1,23 +1,39 @@
-# JobPilot AI — Phase 6 Backend Update
+# JobPilot AI — Personal Job Application Assistant
 
-This repository contains the Phase 6 AI job-intelligence backend patch for the existing JobPilot AI React + Node.js + MySQL project.
+React + Vite frontend, Node.js + Express API, and MySQL database for a personal job-search and application workflow.
 
-## Files
-- `apps/api/src/services/skill-extractor.js`: local resume/job skill and experience extraction.
-- `apps/api/src/services/matching.js`: explainable job compatibility scoring.
-- `apps/api/src/routes/matches.routes.js`: match recalculation, retrieval and per-job analysis endpoints.
+## Included
+- Responsive React dashboard and job discovery interface
+- Manual job listing import and job library for LinkedIn, Indeed, Naukri, Apna and company career pages
+- Candidate profile and PDF resume upload/extraction
+- Explainable local CV-to-job matching engine with skill extraction
+- Application drafts, review/approval workflow and application tracking
+- MySQL schema and migrations
 
-## Apply the update
-Pull this repository into your existing JobPilot project and retain your existing `apps/api/.env` file. Do not commit database passwords, API keys, uploaded resumes or other secrets.
+## Requirements
+- Node.js 20 or newer
+- MySQL 8 recommended
 
-The database must already include the JobPilot tables `users`, `candidate_profiles`, `candidate_skills`, `skills`, `resumes`, `jobs`, `job_sources` and `job_matches`.
+## Setup
+1. Create the database by running `database/schema.sql` in MySQL Workbench.
+2. Copy `apps/api/.env.example` to `apps/api/.env` and set your local MySQL credentials. Never commit `.env`.
+3. From the project root run `npm install`.
+4. Start the API with `npm run dev:api`.
+5. In a second terminal start React with `npm run dev:web`.
+6. Open `http://localhost:5173`.
 
-## API
-- `POST /api/matches/recalculate`
-- `GET /api/matches`
-- `GET /api/matches/:jobId`
+## Environment
+See `apps/api/.env.example`. The API defaults to port 8000 and the Vite app to port 5173.
 
-Restart the backend from the project root with `npm run dev:api`.
+## Matching API
+- `POST /api/matches/recalculate` — calculate compatibility for saved jobs
+- `GET /api/matches` — list saved-job matches
+- `GET /api/matches/:jobId` — analyze one saved job
 
-## Scoring
-The matching engine is deterministic and rule-based. Scores are explainable screening estimates, not hiring probabilities or guarantees of eligibility. JobPilot does not scrape restricted job portals or automatically submit applications.
+The matching score is deterministic and explainable; it is not a hiring probability or guarantee of eligibility.
+
+## Platform integration and safety
+Listings are imported by the user or opened through platform search links. Platform access must follow each site's terms and permitted APIs. This project does not scrape restricted portals, bypass CAPTCHAs, or automatically submit applications. Application review and approval remain user-controlled.
+
+## Current scope
+This is a personal MVP. Authentication and multi-user account support are not production-complete. Keep the local `.env`, uploaded CVs and secrets out of Git.

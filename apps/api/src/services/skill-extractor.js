@@ -1,6 +1,7 @@
 /**
- * Deterministic local skill taxonomy matcher for resumes and job descriptions.
- * This is not an LLM; extend SKILL_CATALOG as needed.
+ * Lightweight, local resume/job skill extraction.
+ * This is a deterministic taxonomy matcher, not an LLM. Extend SKILL_CATALOG
+ * as needed; matching uses word boundaries to reduce accidental substring hits.
  */
 export const SKILL_CATALOG = [
   { name: 'JavaScript', aliases: ['javascript', 'js', 'ecmascript'] },
@@ -67,12 +68,12 @@ export const SKILL_CATALOG = [
 ];
 
 function escapeRegex(value) {
-  return value.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&');
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function hasPhrase(text, phrase) {
   const escaped = phrase.toLowerCase().split(/\s+/).map(escapeRegex).join('\\s+');
-  return new RegExp('(^|[^a-z0-9+#])' + escaped + '($|[^a-z0-9+#])', 'i').test(text);
+  return new RegExp(`(^|[^a-z0-9+#])${escaped}($|[^a-z0-9+#])`, 'i').test(text);
 }
 
 export function extractSkills(text = '') {
